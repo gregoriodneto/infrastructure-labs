@@ -1,9 +1,16 @@
 #!/bin/bash
 
-qtd_load_palace=$1
+set -euo pipefail
 
-cd docker/002-interservice-communication/
+REPLICAS="${1:-3}"
 
-echo "Starting project build with Docker Compose..."
+if ! [[ "$REPLICAS" =~ ^[1-9][0-9]*$ ]]; then
+    echo "Error: replicas must be a positive integer."
+    exit 1
+fi
 
-docker compose -f ./compose.yaml up -d --build --scale order=qtd_load_palace
+cd "$(dirname "$0")/.."
+
+echo "Starting project with $REPLICAS Order replicas..."
+
+docker compose up -d --build --scale order="$REPLICAS"
