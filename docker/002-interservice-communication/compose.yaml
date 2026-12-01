@@ -61,6 +61,17 @@ services:
       order:
         condition: service_healthy
 
+  k6:
+    image: grafana/k6:latest
+    profiles:
+      - testing
+    volumes:
+      - ./infrastructure/k6:/scripts
+    networks:
+      - frontend
+    environment:
+      - BASE_URL=http://nginx:80
+
 networks:
   frontend:
   services:
